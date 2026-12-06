@@ -70,16 +70,20 @@
 
   // -------------------- LOCAL STORAGE HELPERS --------------------
 
+  // In-memory fallback if browser blocks localStorage (e.g., strict file:// mode)
+  const memoryStorage = {};
+
   /**
    * Reads and parses JSON safely from localStorage.
    */
   function readStorage(key, fallback) {
     try {
-      const raw = localStorage.getItem(key);
+      const raw = window.localStorage.getItem(key);
       return raw !== null ? JSON.parse(raw) : fallback;
     } catch (error) {
-      console.error("Error reading from localStorage:", error);
-      return fallback;
+      return Object.prototype.hasOwnProperty.call(memoryStorage, key)
+        ? memoryStorage[key]
+        : fallback;
     }
   }
 
@@ -87,10 +91,11 @@
    * Serializes and writes data safely to localStorage.
    */
   function writeStorage(key, value) {
+    memoryStorage[key] = value;
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      window.localStorage.setItem(key, JSON.stringify(value));
     } catch (error) {
-      console.error("Error writing to localStorage:", error);
+      // Fallback already persisted in memoryStorage
     }
   }
 
@@ -145,8 +150,9 @@
    */
   function getCurrentVoter() {
     if (!state.currentVoterId) return null;
+    const targetId = String(state.currentVoterId).toLowerCase();
     return state.voters.find(
-      (v) => v.voterId.toLowerCase() === state.currentVoterId.toLowerCase()
+      (v) => v && typeof v.voterId === "string" && v.voterId.toLowerCase() === targetId
     ) || null;
   }
 
@@ -254,9 +260,13 @@
     nav.classList.remove("open");
     menuBtn.setAttribute("aria-expanded", "false");
 
-    // Keep URL hash updated without jumping
+    // Keep URL hash updated without jumping (safe on strict file:// origins)
     if (window.location.hash !== `#${pageName}`) {
-      history.replaceState(null, "", `#${pageName}`);
+      try {
+        history.replaceState(null, "", `#${pageName}`);
+      } catch (error) {
+        window.location.hash = pageName;
+      }
     }
 
     renderAll();
@@ -877,6 +887,10 @@
     state.currentVoterId = null;
     state.selectedCandidateId = null;
     writeStorage(STORAGE_KEYS.CURRENT_VOTER, null);
+    const nav = document.getElementById("main-nav");
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    if (nav) nav.classList.remove("open");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
     showToast("You have logged out.");
     renderAll();
   }
