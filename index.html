@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Voting System</title>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ================= HEADER & NAVIGATION BAR ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Brand Logo & Name -->
+      <a href="#home" class="brand" data-nav="home" aria-label="Online Voting System Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12l2 2 4-4" />
+            <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7z" />
+          </svg>
+        </span>
+        <span class="brand-text">Online Voting System</span>
+      </a>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Primary Navigation Links -->
+      <nav id="main-nav" class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+          <li><a href="#vote" class="nav-link" data-page="vote">Vote</a></li>
+          <li><a href="#candidates" class="nav-link" data-page="candidates">Candidates</a></li>
+          <li><a href="#results" class="nav-link" data-page="results">Results</a></li>
+          <li><a href="#about" class="nav-link" data-page="about">About</a></li>
+        </ul>
+
+        <!-- Voter Session & Admin Quick Controls -->
+        <div class="nav-actions">
+          <div id="voter-session-badge" class="voter-badge hidden" aria-live="polite">
+            <span class="voter-badge-dot"></span>
+            <span id="header-voter-name">Voter</span>
+          </div>
+          <button type="button" id="header-auth-btn" class="btn btn-outline btn-sm" data-page-target="register">
+            Register / Login
+          </button>
+          <button type="button" id="header-logout-btn" class="btn btn-outline btn-sm hidden">
+            Logout
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-page-target="admin">
+            Admin
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN APPLICATION CONTENT ================= -->
+  <main class="main-content">
+
+    <!-- 1. HOME PAGE SECTION -->
+    <section id="page-home" class="page-section active" aria-labelledby="home-heading">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <!-- Voting Session Status Pill -->
+            <div class="status-row">
+              <span id="home-voting-status" class="status-badge status-open">
+                <span class="status-dot"></span>
+                Voting Status: Open
+              </span>
+            </div>
+
+            <h1 id="home-heading" class="hero-title">Your Vote, Your Voice</h1>
+            <p class="hero-subtitle">
+              A secure, transparent, and user-friendly digital voting platform. Register with your
+              Voter ID, review candidate profiles, cast your single verified ballot, and track
+              real-time election results.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" id="start-voting-btn" class="btn btn-primary btn-lg">
+                Start Voting
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" data-page-target="register">
+                Voter Registration
+              </button>
+              <button type="button" class="btn btn-ghost btn-lg" data-page-target="candidates">
+                View Candidates
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Overview Stats Card -->
+          <div class="hero-stats" aria-label="Election Overview">
+            <div class="stat-item">
+              <span class="stat-label">Registered Voters</span>
+              <strong id="home-stat-voters" class="stat-value">0</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Candidates</span>
+              <strong id="home-stat-candidates" class="stat-value">0</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Total Votes Cast</span>
+              <strong id="home-stat-votes" class="stat-value">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Section (Light Grey Background) -->
+      <div class="section-grey">
+        <div class="container">
+          <div class="section-header-center">
+            <h2>How Digital Voting Works</h2>
+            <p>Three simple steps to participate in the election.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="info-card">
+              <div class="step-number">1</div>
+              <h3>Register as a Voter</h3>
+              <p>Create your voter profile using your full name, unique Voter ID, email address, and password.</p>
+            </article>
+            <article class="info-card">
+              <div class="step-number">2</div>
+              <h3>Review &amp; Select Candidate</h3>
+              <p>Browse all participating candidates, read their introductions, and choose the one you support.</p>
+            </article>
+            <article class="info-card">
+              <div class="step-number">3</div>
+              <h3>Confirm &amp; Submit Vote</h3>
+              <p>Verify your selection before submitting. Duplicate votes are blocked automatically.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VOTER REGISTRATION & LOGIN SECTION -->
+    <section id="page-register" class="page-section" aria-labelledby="register-heading">
+      <div class="container narrow-container">
+        <div class="page-header">
+          <h1 id="register-heading">Voter Registration &amp; Login</h1>
+          <p>Register a new voter account or sign in with your existing Voter ID.</p>
+        </div>
+
+        <div class="card auth-card">
+          <!-- Mode Tabs -->
+          <div class="tab-group" role="tablist" aria-label="Authentication Mode">
+            <button type="button" id="tab-register" class="tab-btn active" role="tab" aria-selected="true">
+              New Voter Registration
+            </button>
+            <button type="button" id="tab-login" class="tab-btn" role="tab" aria-selected="false">
+              Registered Voter Login
+            </button>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="register-form" class="form-stack" novalidate>
+            <div id="register-alert" class="alert hidden" role="alert"></div>
+
+            <div class="form-group">
+              <label for="reg-name">Voter Name <span class="required">*</span></label>
+              <input
+                type="text"
+                id="reg-name"
+                name="name"
+                placeholder="e.g., Aarav Sharma"
+                autocomplete="name"
+                required
+              />
+              <small id="err-reg-name" class="error-text"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-voter-id">Voter ID <span class="required">*</span></label>
+              <input
+                type="text"
+                id="reg-voter-id"
+                name="voterId"
+                placeholder="e.g., VOT101"
+                required
+              />
+              <small class="help-text">Use 4 to 15 letters or numbers (e.g., VOT101).</small>
+              <small id="err-reg-voter-id" class="error-text"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email Address <span class="required">*</span></label>
+              <input
+                type="email"
+                id="reg-email"
+                name="email"
+                placeholder="e.g., aarav@example.com"
+                autocomplete="email"
+                required
+              />
+              <small id="err-reg-email" class="error-text"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">Password <span class="required">*</span></label>
+              <input
+                type="password"
+                id="reg-password"
+                name="password"
+                placeholder="Minimum 6 characters"
+                autocomplete="new-password"
+                required
+              />
+              <small id="err-reg-password" class="error-text"></small>
+            </div>
+
+            <button type="submit" id="register-submit-btn" class="btn btn-primary btn-full">
+              Register
+            </button>
+          </form>
+
+          <!-- Login Form -->
+          <form id="login-form" class="form-stack hidden" novalidate>
+            <div id="login-alert" class="alert hidden" role="alert"></div>
+
+            <div class="form-group">
+              <label for="login-identifier">Voter ID or Email Address <span class="required">*</span></label>
+              <input
+                type="text"
+                id="login-identifier"
+                name="identifier"
+                placeholder="Enter your Voter ID or Email"
+                required
+              />
+              <small id="err-login-identifier" class="error-text"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password <span class="required">*</span></label>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <small id="err-login-password" class="error-text"></small>
+            </div>
+
+            <button type="submit" id="login-submit-btn" class="btn btn-primary btn-full">
+              Login to Vote
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CANDIDATE SECTION -->
+    <section id="page-candidates" class="page-section" aria-labelledby="candidates-heading">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <h1 id="candidates-heading">Candidates</h1>
+            <p>Review each candidate's profile and select your preferred representative.</p>
+          </div>
+          <span id="candidates-count-badge" class="pill-badge">0 Candidates</span>
+        </div>
+
+        <div id="candidates-grid" class="candidates-grid">
+          <!-- Candidate cards are rendered dynamically by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VOTING PAGE SECTION -->
+    <section id="page-vote" class="page-section" aria-labelledby="vote-heading">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <h1 id="vote-heading">Cast Your Vote</h1>
+            <p>Select one candidate below and submit your ballot.</p>
+          </div>
+          <span id="vote-page-status" class="status-badge status-open">
+            <span class="status-dot"></span>
+            Voting Open
+          </span>
+        </div>
+
+        <!-- Voting Closed Banner -->
+        <div id="vote-closed-banner" class="alert alert-warning hidden" role="alert">
+          <strong>Voting is Currently Closed.</strong> The administrator has closed this voting session. You can still view candidates and results.
+        </div>
+
+        <!-- Voter Not Logged In Banner -->
+        <div id="vote-auth-banner" class="card empty-state-card hidden">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <h2>Voter Verification Required</h2>
+          <p>Please register as a new voter or log in with your Voter ID before casting your vote.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" data-page-target="register">
+              Go to Registration / Login
+            </button>
+          </div>
+        </div>
+
+        <!-- Already Voted Receipt Banner -->
+        <div id="vote-already-banner" class="card receipt-card hidden" aria-live="polite">
+          <div class="receipt-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <h2>Vote Recorded Successfully</h2>
+          <p id="already-voted-message">You have already cast your vote in this election. Duplicate voting is not permitted.</p>
+          <div class="receipt-actions">
+            <button type="button" class="btn btn-primary" data-page-target="results">
+              View Live Results
+            </button>
+            <button type="button" id="switch-voter-btn" class="btn btn-outline">
+              Switch Voter Account
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Ballot Box -->
+        <div id="ballot-container" class="hidden">
+          <div class="voter-info-bar">
+            <div>
+              <span class="meta-label">Signed in as:</span>
+              <strong id="ballot-voter-name">-</strong>
+              <span class="meta-sep">|</span>
+              <span class="meta-label">Voter ID:</span>
+              <strong id="ballot-voter-id">-</strong>
+            </div>
+            <span class="pill-badge">Select 1 Candidate</span>
+          </div>
+
+          <form id="ballot-form">
+            <div id="vote-candidates-list" class="ballot-grid">
+              <!-- Selectable candidate radio cards rendered by JavaScript -->
+            </div>
+
+            <div class="ballot-footer">
+              <p id="ballot-selection-hint" class="selection-hint">
+                No candidate selected yet. Click on a candidate card to select.
+              </p>
+              <button type="submit" id="submit-vote-btn" class="btn btn-primary btn-lg" disabled>
+                Submit Vote
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RESULTS PAGE SECTION -->
+    <section id="page-results" class="page-section" aria-labelledby="results-heading">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <h1 id="results-heading">Election Results</h1>
+            <p>Live vote counts, voting percentages, and leading candidate overview.</p>
+          </div>
+          <button type="button" id="refresh-results-btn" class="btn btn-outline btn-sm">
+            Refresh Results
+          </button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="results-summary-grid">
+          <div class="card summary-card">
+            <span class="summary-label">Total Votes Cast</span>
+            <strong id="results-total-votes" class="summary-value">0</strong>
+          </div>
+          <div class="card summary-card">
+            <span class="summary-label">Registered Voters</span>
+            <strong id="results-total-voters" class="summary-value">0</strong>
+          </div>
+          <div class="card summary-card">
+            <span class="summary-label">Voter Turnout</span>
+            <strong id="results-turnout" class="summary-value">0.0%</strong>
+          </div>
+          <div class="card summary-card highlight-card">
+            <span class="summary-label">Leading Candidate</span>
+            <strong id="results-leader" class="summary-value leader-text">No votes yet</strong>
+          </div>
+        </div>
+
+        <!-- Candidate-wise Progress Bars -->
+        <div class="card results-panel">
+          <h2 class="panel-title">Candidate-Wise Vote Breakdown</h2>
+          <div id="results-list" class="results-list">
+            <!-- Results rows rendered dynamically by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT PAGE SECTION -->
+    <section id="page-about" class="page-section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="page-header">
+          <h1 id="about-heading">About Online Voting System</h1>
+          <p>A clean, browser-based digital election demonstration built for academic evaluation.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <h2>Project Purpose</h2>
+            <p>
+              The Online Voting System is designed to digitize the voting process by enabling
+              registered voters to view candidate details, cast a single verified vote, and observe
+              automatically calculated election results in real time.
+            </p>
+            <h3 class="subheading">Key Features Implemented</h3>
+            <ul class="feature-list">
+              <li>Voter registration with client-side validation and unique Voter ID checks</li>
+              <li>Candidate showcase with profile cards and quick selection</li>
+              <li>Single-choice ballot with pre-submission confirmation dialog</li>
+              <li>Duplicate-vote prevention using persistent voter state</li>
+              <li>Dynamic vote tallying, percentages, progress bars, and leader detection</li>
+              <li>Administrator dashboard to manage candidates and open/close voting</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Technology Stack</h2>
+            <p>Built cleanly without external frameworks so it runs directly in any modern browser.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3 (Responsive Grid &amp; Flexbox)</span>
+              <span class="tech-tag">Vanilla JavaScript (ES6)</span>
+              <span class="tech-tag">Browser LocalStorage</span>
+            </div>
+
+            <div class="demo-note-box">
+              <h3>Academic Demo Note</h3>
+              <p>
+                All voter records, candidate lists, and vote counts are stored locally in your
+                browser's <code>localStorage</code> for demonstration purposes. Use the Admin
+                Dashboard to open/close voting, add/remove candidates, or reset demo data.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm" data-page-target="admin">
+                Open Admin Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ADMIN DASHBOARD SECTION -->
+    <section id="page-admin" class="page-section" aria-labelledby="admin-heading">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <h1 id="admin-heading">Admin Dashboard</h1>
+            <p>Manage candidates, monitor registered voters, control voting status, and view results.</p>
+          </div>
+          <div id="admin-header-controls" class="hidden admin-top-actions">
+            <button type="button" id="reset-demo-btn" class="btn btn-outline btn-sm">
+              Reset Demo Data
+            </button>
+            <button type="button" id="admin-logout-btn" class="btn btn-secondary btn-sm">
+              Admin Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Login Card -->
+        <div id="admin-login-panel" class="narrow-container">
+          <div class="card auth-card">
+            <h2>Administrator Login</h2>
+            <p class="muted-text">Sign in to access election management controls.</p>
+            <div class="demo-credentials">
+              <strong>Demo Credentials:</strong> Username <code>admin</code> &nbsp;|&nbsp; Password <code>admin123</code>
+            </div>
+            <form id="admin-login-form" class="form-stack" novalidate>
+              <div id="admin-login-alert" class="alert hidden" role="alert"></div>
+              <div class="form-group">
+                <label for="admin-username">Username</label>
+                <input type="text" id="admin-username" placeholder="Enter admin username" required />
+              </div>
+              <div class="form-group">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" placeholder="Enter admin password" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Sign In as Admin</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Admin Authenticated Dashboard -->
+        <div id="admin-dashboard-panel" class="hidden">
+          <!-- Admin Top Summary -->
+          <div class="results-summary-grid">
+            <div class="card summary-card">
+              <span class="summary-label">Registered Voters</span>
+              <strong id="admin-stat-voters" class="summary-value">0</strong>
+            </div>
+            <div class="card summary-card">
+              <span class="summary-label">Total Candidates</span>
+              <strong id="admin-stat-candidates" class="summary-value">0</strong>
+            </div>
+            <div class="card summary-card">
+              <span class="summary-label">Total Votes Cast</span>
+              <strong id="admin-stat-votes" class="summary-value">0</strong>
+            </div>
+            <div class="card summary-card">
+              <span class="summary-label">Session Status</span>
+              <div class="session-control-row">
+                <span id="admin-session-badge" class="status-badge status-open">Open</span>
+                <button type="button" id="toggle-voting-btn" class="btn btn-primary btn-sm">
+                  Close Voting
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-grid">
+            <!-- Add New Candidate Card -->
+            <div class="card">
+              <h2 class="panel-title">Add New Candidate</h2>
+              <form id="add-candidate-form" class="form-stack" novalidate>
+                <div id="add-candidate-alert" class="alert hidden" role="alert"></div>
+                <div class="form-group">
+                  <label for="cand-name">Candidate Name <span class="required">*</span></label>
+                  <input type="text" id="cand-name" placeholder="e.g., Priya Nair" required />
+                </div>
+                <div class="form-group">
+                  <label for="cand-id">Candidate ID <span class="required">*</span></label>
+                  <input type="text" id="cand-id" placeholder="e.g., CAND-05" required />
+                </div>
+                <div class="form-group">
+                  <label for="cand-intro">Short Introduction <span class="required">*</span></label>
+                  <textarea id="cand-intro" rows="3" placeholder="Brief vision or manifesto (max 160 chars)" maxlength="160" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="cand-photo">Candidate Avatar</label>
+                  <select id="cand-photo">
+                    <option value="assets/candidate-1.svg">Blue Portrait Avatar 1</option>
+                    <option value="assets/candidate-2.svg">Cyan Portrait Avatar 2</option>
+                    <option value="assets/candidate-3.svg">Indigo Portrait Avatar 3</option>
+                    <option value="assets/candidate-4.svg">Sky Portrait Avatar 4</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Add Candidate</button>
+              </form>
+            </div>
+
+            <!-- Voting Results Summary inside Admin -->
+            <div class="card">
+              <h2 class="panel-title">Live Voting Results</h2>
+              <div id="admin-results-list" class="admin-results-list">
+                <!-- Populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Manage Candidates Table -->
+          <div class="card table-card">
+            <div class="table-header">
+              <h2 class="panel-title">Manage Candidates</h2>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Candidate</th>
+                    <th>Candidate ID</th>
+                    <th>Introduction</th>
+                    <th>Votes</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-candidates-tbody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Registered Voters Table -->
+          <div class="card table-card">
+            <div class="table-header">
+              <h2 class="panel-title">Registered Voters</h2>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Voter Name</th>
+                    <th>Voter ID</th>
+                    <th>Email Address</th>
+                    <th>Voting Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-voters-tbody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Online Voting System &mdash; BTech CSE Mini Project</p>
+      <div class="footer-links">
+        <a href="#home" data-page-target="home">Home</a>
+        <a href="#candidates" data-page-target="candidates">Candidates</a>
+        <a href="#results" data-page-target="results">Results</a>
+        <a href="#admin" data-page-target="admin">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CONFIRMATION MODAL ================= -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title">Confirm Action</h2>
+      <p id="modal-message" class="modal-message">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel-btn" class="btn btn-outline">Cancel</button>
+        <button type="button" id="modal-confirm-btn" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Main Application Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>

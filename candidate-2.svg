@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Candidate Portrait 2">
+  <rect width="160" height="160" rx="16" fill="#f0f9ff"/>
+  <circle cx="80" cy="60" r="30" fill="#0284c7"/>
+  <path d="M30 144c0-27.6 22.4-46 50-46s50 18.4 50 46" fill="#0369a1"/>
+  <circle cx="80" cy="58" r="24" fill="#e0f2fe"/>
+  <path d="M54 60c0-18 12-28 26-28s26 10 26 28c-6-10-14-14-26-14s-20 4-26 14z" fill="#0c4a6e"/>
+</svg>
