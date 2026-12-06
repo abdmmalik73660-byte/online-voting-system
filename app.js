@@ -353,7 +353,7 @@
               src="${escapeHtml(cand.photo || "assets/candidate-1.svg")}"
               alt="${escapeHtml(cand.name)}"
               class="candidate-photo"
-              onerror="this.src='assets/candidate-1.svg'"
+              onerror="this.onerror=null;this.src='assets/candidate-1.svg'"
             />
             <span class="candidate-id-badge">${escapeHtml(cand.id)}</span>
             <h2 class="candidate-name">${escapeHtml(cand.name)}</h2>
@@ -464,7 +464,7 @@
               src="${escapeHtml(cand.photo || "assets/candidate-1.svg")}"
               alt="${escapeHtml(cand.name)}"
               class="ballot-avatar"
-              onerror="this.src='assets/candidate-1.svg'"
+              onerror="this.onerror=null;this.src='assets/candidate-1.svg'"
             />
             <div class="ballot-info">
               <span class="candidate-id-badge">${escapeHtml(cand.id)}</span>
@@ -547,7 +547,7 @@
                   src="${escapeHtml(cand.photo || "assets/candidate-1.svg")}"
                   alt="${escapeHtml(cand.name)}"
                   class="result-avatar"
-                  onerror="this.src='assets/candidate-1.svg'"
+                  onerror="this.onerror=null;this.src='assets/candidate-1.svg'"
                 />
                 <div>
                   <div class="result-name">
@@ -654,7 +654,7 @@
                   src="${escapeHtml(cand.photo || "assets/candidate-1.svg")}"
                   alt="${escapeHtml(cand.name)}"
                   class="table-avatar"
-                  onerror="this.src='assets/candidate-1.svg'"
+                  onerror="this.onerror=null;this.src='assets/candidate-1.svg'"
                 />
                 <strong>${escapeHtml(cand.name)}</strong>
               </div>
@@ -1250,11 +1250,17 @@
 
   // -------------------- INITIALIZATION --------------------
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function initApp() {
     initializeData();
     bindEvents();
 
     const initialHash = window.location.hash.replace("#", "") || "home";
     navigateTo(initialHash);
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
 })();
